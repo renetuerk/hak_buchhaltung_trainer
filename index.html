@@ -1,0 +1,264 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAK Buchhaltung | Lernstudio</title><style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#17233b;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}
+.shell{max-width:1180px;margin:auto;padding:24px}
+.top{background:linear-gradient(115deg,#10294c,#176a83);color:white;border-radius:22px;padding:28px 32px;box-shadow:0 14px 35px #14334a20}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9ce9d7;font-weight:800}
+h1{margin:8px 0;font-size:clamp(25px,4vw,38px)}.top p{color:#d7e9f4;max-width:780px;margin-bottom:0}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+.tabs button,.btn{border:1px solid #cdd8e6;background:white;border-radius:12px;padding:11px 15px;color:#20324d;font-weight:700;cursor:pointer;font-size:14px}
+.tabs button.active{background:#146c83;color:white;border-color:#146c83}.cnt{margin-left:6px;font-size:11px;opacity:.85}
+.grid{display:grid;grid-template-columns:1fr 310px;gap:20px}
+.card{background:white;border:1px solid #e2e9f2;border-radius:18px;padding:23px;box-shadow:0 6px 24px #1636540a;min-width:0}
+.card h2{margin:5px 0 8px;font-size:23px}.muted{color:#66768d}
+.pill{display:inline-block;background:#e4f4f2;color:#087567;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800}
+.sn{width:24px;height:24px;border-radius:50%;background:#e1e9f3;display:inline-grid;place-items:center;font-size:12px;color:#33465f;flex:none}
+.acctools{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 4px}.acctools .btn{padding:8px 12px;font-size:13px}
+.acc{border:1px solid #e2eaf2;border-radius:14px;margin-top:12px;overflow:hidden}.acc h3{margin:0}
+.acch{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#f6f9fd;padding:14px 16px;font:inherit;font-weight:800;font-size:16px;color:#17233b;cursor:pointer;text-align:left}
+.acct{flex:1}.accs{font-size:13px;font-weight:700;color:#147a51}.chev{transition:transform .15s}
+.acc.open .acch{background:#10294c;color:white}.acc.open .accs{color:#9ce9d7}.acc.open .chev{transform:rotate(180deg)}
+.acc.done .sn{background:#20a28b;color:white}.acc.open .sn{background:#9ce9d7;color:#10294c}.acc.open.done .sn{background:#20a28b;color:white}
+.accb{padding:16px}.acch:focus-visible{outline:3px solid #f4aa3c;outline-offset:-3px}
+.section{margin-top:20px;border-top:1px solid #e8edf4;padding-top:18px}
+h3{margin:0 0 10px;font-size:18px}
+.note{background:#eef5ff;color:#245480;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:0 0 16px}
+.balances{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.balance{background:#f6f9fd;border-radius:12px;padding:12px}.balance b{display:block;margin-bottom:8px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #e6edf4;font-size:14px}.line:last-child{border:0}
+.arow{display:grid;grid-template-columns:1fr auto 150px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #e6edf4;font-size:14px}.arow:last-child{border:0}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;background:#f3f7fc;border-radius:12px;flex-wrap:wrap;font-size:14px}
+.sumrow label{font-weight:700}
+.tx{border:1px solid #e2eaf2;border-radius:14px;padding:15px;margin:12px 0}
+.txhead{display:flex;gap:10px;align-items:flex-start}
+.num{background:#e7f3ff;color:#165d99;border-radius:9px;padding:5px 9px;font-weight:900}
+.tx p{margin:3px 0 12px;line-height:1.5}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inputs label{font-size:12px;font-weight:800;color:#52627a;display:block}
+.inputs .fw{display:block;margin-top:5px}.inputs .nf{display:flex}.inputs select{flex:1}
+.fw{display:inline-block;vertical-align:top}.nf{display:inline-flex;align-items:center;gap:6px}
+.fld{padding:10px;border:1px solid #cdd8e5;border-radius:9px;background:white;color:#17233b;font:inherit;font-size:14px;min-width:0}
+input.fld{width:122px;text-align:right;font-variant-numeric:tabular-nums}select.fld{width:100%}
+.fld.ok{border-color:#20a28b;background:#f0fbf5}.fld.bad{border-color:#d9663f;background:#fff6f2}
+.mark{width:16px;font-weight:900;font-size:15px}.mark.ok{color:#147a51}.mark.bad{color:#b54c2b}
+.solnote{display:block;font-size:12px;color:#a63f20;font-weight:700;margin-top:3px;text-align:right}.solnote:empty{display:none}
+.inputs .solnote{text-align:left}
+.feedback{font-size:13px;padding:10px 12px;border-radius:9px;margin-top:10px;background:#eef5ff;color:#245480;line-height:1.5}
+.feedback.ok{background:#e7f8ee;color:#166a3b}.feedback.bad{background:#fff0eb;color:#a63f20}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn.primary{background:#146c83;color:white;border-color:#146c83}.btn.secondary{background:#eaf3f8;border-color:#d6e6f0}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.tabs button:focus-visible,.steps button:focus-visible{outline:3px solid #f4aa3c;outline-offset:2px}
+.stat{font-size:32px;font-weight:900;color:#146c83}
+.meter{height:10px;background:#e7edf5;border-radius:30px;overflow:hidden;margin:10px 0}.fill{height:100%;background:#20a28b;transition:width .2s}
+.sidebox{padding:14px;background:#f3f7fc;border-radius:12px;margin-top:14px}.sidebox p{font-size:13px;line-height:1.55;margin:8px 0}
+.mini{font-size:13px}.good{color:#147a51}.badtext{color:#b54c2b}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;text-align:left;border-bottom:1px solid #e6edf4;vertical-align:top}
+th{background:#f3f7fc;font-size:13px}th.n,td.n{text-align:right}tfoot th{background:#eaf3f8}
+.tablewrap{overflow-x:auto;margin-top:10px}.tablewrap table{min-width:480px}
+.foot{font-size:12px;color:#738198;margin:20px 0;text-align:center}.hidden{display:none}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:#146c83}
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.tk{background:#f6f9fd;border:1px solid #e2eaf2;border-radius:12px;padding:10px 12px;font-size:13px}
+.tk b{display:block;text-align:center;padding-bottom:5px}
+.tkh,.tkc{display:grid;grid-template-columns:1fr 1fr}
+.tkh{font-size:11px;color:#66768d;border-bottom:2px solid #17233b;text-align:center;padding-bottom:3px}
+.tkc>div{padding:4px 6px;min-height:22px}.tkc>div:first-child{border-right:2px solid #17233b}
+.tk .r{display:flex;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
+.ol{margin:8px 0 0;padding-left:20px;font-size:13px;line-height:1.7}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.shell{padding:12px}.top{padding:23px}.card{padding:17px}}
+@media(max-width:480px){.balances,.inputs{grid-template-columns:1fr}.tabs button{flex:1 1 42%}.arow{grid-template-columns:1fr auto}.arow .fw{grid-column:1/-1}}
+</style></head><body><main class="shell">
+<header class="top"><div class="eyebrow">Lernstudio · 1. Klasse HAK</div><h1>Von der Eröffnungsbilanz zur Schlussbilanz</h1><p>6 Übungsfälle, jeweils in 6 Schritten: Eröffnung, Buchungssätze, Summenbilanz, Saldenbilanz, GuV und Schlussbilanz. Alles selbst rechnen, sofort prüfen. Alle Beträge in Euro.</p></header>
+<nav class="tabs" id="tabs" aria-label="Übungsbeispiel auswählen"></nav>
+<div class="grid">
+<section class="card">
+<span class="pill" id="level"></span><h2 id="title"></h2><p class="muted" id="intro"></p>
+<div class="acctools"><button type="button" class="btn" id="openAll">Alle aufklappen</button><button type="button" class="btn" id="closeAll">Alle zuklappen</button></div>
+<div id="acc"></div>
+</section>
+<aside class="card"><h3>Dein Lernfortschritt</h3><div class="stat" id="score">0 / 0</div><div class="meter"><div class="fill" id="bar"></div></div><p class="muted mini" id="progressText"></p>
+<div class="sidebox"><strong>🧠 Merkhilfe</strong><p><b>Aktivkonto:</b> Anfangsbestand im Soll. Mehrung im Soll, Minderung im Haben.</p><p><b>Passivkonto:</b> Anfangsbestand im Haben. Mehrung im Haben, Minderung im Soll.</p><p><b>Aufwand:</b> im Soll buchen, vermindert den Gewinn.</p><p><b>Ertrag:</b> im Haben buchen, erhöht den Gewinn.</p><p><b>Saldo:</b> größere Summe − kleinere Summe, er steht auf der größeren Seite.</p><p><b>Gewinn:</b> Erträge − Aufwendungen.</p></div>
+<div class="sidebox"><strong>Der Ablauf</strong><ol class="ol"><li>Eröffnungsbilanz lesen</li><li>Geschäftsfälle buchen</li><li>Summenbilanz erstellen</li><li>Saldenbilanz erstellen</li><li>GuV berechnen</li><li>Schlussbilanz erstellen</li></ol></div>
+<details><summary>Was bedeutet „Soll an Haben“?</summary><p class="mini">Ein Buchungssatz benennt zuerst das Konto auf der Sollseite, dann das Konto auf der Habenseite. Bei jedem Geschäftsfall sind Soll- und Habenbetrag gleich groß. „Soll“ bedeutet nicht automatisch Zugang und „Haben“ nicht automatisch Abgang.</p></details>
+<details><summary>Hinweis zum Übungsumfang</summary><p class="mini">Didaktisch vereinfachte Fälle ohne Umsatzsteuer, Abschreibungen und Abschlussbuchungssätze. Ziel ist das Verständnis von Bestands- und Erfolgskonten und der Rechenwege bis zur Schlussbilanz. Jeder Schritt rechnet mit den richtigen Werten der Vorschritte weiter, ein Fehler früher zieht dir also keinen Folgefehler nach. Es sind eigenständig erstellte Übungen, keine Abschrift des Schulbuchs.</p></details>
+</aside></div>
+<p class="foot">HAK Buchhaltung Lernstudio · Offline nutzbar · Fortschritt wird nur im Browser gespeichert, sofern verfügbar.</p></main>
+<script>
+(()=>{'use strict';
+const A='Aktiva',P='Passiva',E='Aufwand',R='Ertrag';
+const types={'Kassa':A,'Bank':A,'Forderungen aus Lieferungen und Leistungen':A,'Warenbestand':A,'Betriebs- und Geschäftsausstattung':A,'Fuhrpark':A,'Eigenkapital':P,'Verbindlichkeiten aus Lieferungen und Leistungen':P,'Bankdarlehen':P,'Mietaufwand':E,'Werbeaufwand':E,'Büroaufwand':E,'Versicherungsaufwand':E,'Telefonaufwand':E,'Zinsaufwand':E,'Wareneinsatz':E,'Umsatzerlöse':R,'Zinserträge':R,'Provisionserträge':R};
+const cases=[
+{title:'Der kleine Copyshop',level:'Einfach · 4 Geschäftsfälle',intro:'Ein Copyshop startet mit Kassa, Bankguthaben und Büroausstattung.',opening:{'Kassa':1200,'Bank':8800,'Betriebs- und Geschäftsausstattung':5000,'Eigenkapital':12000,'Verbindlichkeiten aus Lieferungen und Leistungen':3000},tx:[['Eine offene Lieferantenrechnung wird per Banküberweisung bezahlt.','Verbindlichkeiten aus Lieferungen und Leistungen','Bank',800,'Eine Schuld nimmt ab (Soll), das Bankguthaben nimmt ab (Haben).'],['Ein Kunde bezahlt eine Kopierleistung bar.','Kassa','Umsatzerlöse',650,'Kassa steigt im Soll, Erlös entsteht im Haben.'],['Die Monatsmiete wird vom Bankkonto bezahlt.','Mietaufwand','Bank',500,'Miete ist Aufwand im Soll, Bank nimmt im Haben ab.'],['Büromaterial wird bar gekauft und sofort verbraucht.','Büroaufwand','Kassa',120,'Verbrauch ist Aufwand, die Kassa nimmt ab.']]},
+{title:'Die Fahrradwerkstatt',level:'Einfach · 5 Geschäftsfälle',intro:'Eine Werkstatt finanziert ihre Ausstattung teilweise über ein Darlehen.',opening:{'Kassa':1500,'Bank':11500,'Betriebs- und Geschäftsausstattung':7000,'Eigenkapital':14000,'Bankdarlehen':6000},tx:[['Eine Reparatur wird bar bezahlt.','Kassa','Umsatzerlöse',900,'Bareinnahme erhöht Kassa und Erlös.'],['Werbung wird über das Bankkonto bezahlt.','Werbeaufwand','Bank',350,'Werbung ist Aufwand.'],['Ein Teil des Bankdarlehens wird zurückgezahlt.','Bankdarlehen','Bank',1000,'Die Darlehensschuld sinkt im Soll.'],['Eine neue Werkbank wird per Banküberweisung gekauft.','Betriebs- und Geschäftsausstattung','Bank',1200,'Anlagevermögen steigt, Bank sinkt.'],['Die Versicherung wird per Bank bezahlt.','Versicherungsaufwand','Bank',240,'Versicherung ist Aufwand.']]},
+{title:'Das Handelsgeschäft',level:'Mittel · 5 Geschäftsfälle',intro:'Ein kleines Handelsunternehmen arbeitet mit Warenbestand und Wareneinsatz.',opening:{'Kassa':1000,'Bank':9000,'Warenbestand':8000,'Eigenkapital':13000,'Verbindlichkeiten aus Lieferungen und Leistungen':5000},tx:[['Waren werden auf Ziel eingekauft (Bestandsmehrung).','Warenbestand','Verbindlichkeiten aus Lieferungen und Leistungen',2000,'Warenbestand und Lieferantenschuld steigen.'],['Waren werden gegen Barzahlung verkauft (Verkaufspreis).','Kassa','Umsatzerlöse',1800,'Verkaufserlös wird separat erfasst.'],['Der Einstandswert der verkauften Waren wird ausgebucht.','Wareneinsatz','Warenbestand',1000,'Wareneinsatz ist Aufwand und vermindert den Warenbestand.'],['Eine Lieferantenrechnung wird per Bank bezahlt.','Verbindlichkeiten aus Lieferungen und Leistungen','Bank',1500,'Verbindlichkeit und Bank nehmen ab.'],['Die Geschäftsmiete wird per Bank bezahlt.','Mietaufwand','Bank',700,'Miete ist Aufwand.']]},
+{title:'Die IT-Agentur',level:'Mittel · 6 Geschäftsfälle',intro:'Dienstleistungen, Kundenforderungen und laufende Kosten.',opening:{'Kassa':500,'Bank':13500,'Forderungen aus Lieferungen und Leistungen':4000,'Betriebs- und Geschäftsausstattung':6000,'Eigenkapital':19000,'Bankdarlehen':5000},tx:[['Eine bestehende Kundenforderung wird auf das Bankkonto überwiesen.','Bank','Forderungen aus Lieferungen und Leistungen',2000,'Bank steigt, Forderung sinkt.'],['Eine Beratungsleistung wird auf Rechnung erbracht.','Forderungen aus Lieferungen und Leistungen','Umsatzerlöse',3200,'Forderung steigt und Erlös entsteht.'],['Telefonkosten werden per Bank bezahlt.','Telefonaufwand','Bank',180,'Telefonkosten sind Aufwand.'],['Ein zusätzlicher Bildschirm wird per Bank gekauft und aktiviert.','Betriebs- und Geschäftsausstattung','Bank',650,'Anlagevermögen steigt, Bank sinkt.'],['Zinsen für das Darlehen werden per Bank bezahlt.','Zinsaufwand','Bank',100,'Zinsen sind Aufwand, keine Darlehenstilgung.'],['Ein Kunde begleicht einen Teil seiner offenen Rechnung bar.','Kassa','Forderungen aus Lieferungen und Leistungen',600,'Kassa steigt, Forderung sinkt.']]},
+{title:'Das Café',level:'Mittel · 6 Geschäftsfälle',intro:'Ein Café erwirtschaftet Einnahmen, trägt aber mehrere Aufwendungen.',opening:{'Kassa':2500,'Bank':6500,'Warenbestand':3000,'Betriebs- und Geschäftsausstattung':8000,'Eigenkapital':15000,'Verbindlichkeiten aus Lieferungen und Leistungen':5000},tx:[['Barumsätze aus dem Tagesgeschäft werden verbucht.','Kassa','Umsatzerlöse',2100,'Kassa und Umsatzerlöse steigen.'],['Verbrauchte Waren werden zum Einstandswert ausgebucht.','Wareneinsatz','Warenbestand',850,'Verbrauch ist Wareneinsatz.'],['Eine Lieferantenrechnung wird per Bank bezahlt.','Verbindlichkeiten aus Lieferungen und Leistungen','Bank',1200,'Lieferantenschuld sinkt.'],['Die Miete wird per Bank bezahlt.','Mietaufwand','Bank',1100,'Mietaufwand im Soll.'],['Eine Kaffeemaschine wird auf Ziel angeschafft.','Betriebs- und Geschäftsausstattung','Verbindlichkeiten aus Lieferungen und Leistungen',1600,'Anlage und Schuld steigen.'],['Eine Werbeaktion wird bar bezahlt.','Werbeaufwand','Kassa',250,'Werbeaufwand steigt, Kassa sinkt.']]},
+{title:'Die Eventagentur',level:'Knifflig · 7 Geschäftsfälle',intro:'Mit Darlehen, verschiedenen Erlösarten und hohen Kosten. Am Ende steht ein Verlust.',opening:{'Kassa':800,'Bank':10200,'Forderungen aus Lieferungen und Leistungen':3000,'Fuhrpark':12000,'Eigenkapital':18000,'Bankdarlehen':8000},tx:[['Eine Veranstaltung wird auf Rechnung organisiert.','Forderungen aus Lieferungen und Leistungen','Umsatzerlöse',2600,'Forderung steigt, Erlös entsteht.'],['Eine ältere Kundenforderung wird per Bank beglichen.','Bank','Forderungen aus Lieferungen und Leistungen',1800,'Forderung sinkt, Bank steigt.'],['Die Agentur zahlt eine hohe Miete per Bank.','Mietaufwand','Bank',1900,'Miete ist Aufwand.'],['Die Versicherung wird vom Bankkonto bezahlt.','Versicherungsaufwand','Bank',600,'Versicherung ist Aufwand.'],['Ein Teil des Darlehens wird getilgt.','Bankdarlehen','Bank',1500,'Tilgung ist keine Ausgabe in der GuV.'],['Für die Vermittlung eines Auftrags erhält die Agentur eine Barprovision.','Kassa','Provisionserträge',400,'Provision ist Ertrag.'],['Eine Werbekampagne wird per Bank bezahlt.','Werbeaufwand','Bank',950,'Werbung ist Aufwand.']]}];
+
+const ACC=Object.keys(types);
+const SORTED=[...ACC].sort((a,b)=>a.localeCompare(b,'de'));
+const ACCOPTS=[['','Konto auswählen …'],...SORTED.map(n=>[n,n])];
+const SIDE=[['','Seite wählen …'],['S','Soll'],['H','Haben']];
+const RES=[['','wählen …'],['G','Gewinn'],['V','Verlust']];
+const STEPS=[
+{id:'open',short:'Eröffnungsbilanz',title:'Eröffnungsbilanz und Anfangsbestände',note:'Jedes Bestandskonto startet mit seinem <strong>Anfangsbestand</strong>: Aktivkonten im <strong>Soll</strong>, Passivkonten im <strong>Haben</strong>. Berechne die Bilanzsumme und ordne jedem Konto die richtige Seite zu.'},
+{id:'book',short:'Buchen',title:'Geschäftsfälle buchen',note:'Wähle für jeden Geschäftsfall das <strong>Sollkonto</strong> und das <strong>Habenkonto</strong>. Der Betrag steht bereits in der Angabe. Ein Buchungssatz lautet: <strong>Soll an Haben</strong>.'},
+{id:'sum',short:'Summenbilanz',title:'Summenbilanz erstellen',note:'Die <strong>Summenbilanz</strong> zeigt pro Konto die Summe aller Sollbuchungen und die Summe aller Habenbuchungen, <strong>einschließlich Anfangsbestand</strong> (Aktivkonten im Soll, Passivkonten im Haben). Beide Gesamtsummen müssen gleich hoch sein.'},
+{id:'bal',short:'Saldenbilanz',title:'Saldenbilanz erstellen',note:'Die <strong>Saldenbilanz</strong> zeigt pro Konto nur noch den Unterschied: Saldo = größere Summe − kleinere Summe. Er steht auf der Seite mit der größeren Summe. Trage ihn nur auf <em>einer</em> Seite ein, die andere Seite bleibt leer. Die Summen der Soll-Salden und der Haben-Salden müssen gleich sein.'},
+{id:'guv',short:'GuV',title:'Gewinn- und Verlustrechnung',note:'In der <strong>GuV</strong> stehen die Salden der Aufwandskonten und der Ertragskonten. Gewinn = Erträge − Aufwendungen. Sind die Aufwendungen höher, entsteht ein Verlust.'},
+{id:'end',short:'Schlussbilanz',title:'Schlussbilanz erstellen',note:'Die <strong>Schlussbilanz</strong> übernimmt die Salden der Bestandskonten. Beim Eigenkapital kommt das Ergebnis der GuV dazu: Ein Gewinn erhöht es, ein Verlust vermindert es. Aktiva und Passiva müssen gleich hoch sein.'}];
+const N=STEPS.length;
+const money=n=>new Intl.NumberFormat('de-AT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const fmt=n=>new Intl.NumberFormat('de-AT').format(n);
+const $=id=>document.getElementById(id);
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const line=(n,v)=>`<div class="line"><span>${n}</span><strong>${money(v)}</strong></div>`;
+const lineB=(n,v)=>`<div class="line"><strong>${n}</strong><strong>${money(v)}</strong></div>`;
+
+/* ---------- Zustand ---------- */
+const KEY='hakTrainerV2';let st={a:{},d:{}};
+try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+if(!st.a)st.a={};if(!st.d)st.d={};
+try{const old=JSON.parse(localStorage.getItem('hakTrainerV1')||'null');if(old&&!Object.keys(st.a).length){Object.keys(old).forEach(k=>{const o={};(old[k]||[]).forEach((x,i)=>{o['t'+i+'s']=x.s;o['t'+i+'h']=x.h});st.a[k]={1:o}})}}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let ci=0,cur=0,F=[],openSet=new Set();
+const dk=(c,s)=>c+'-'+s;
+const doneCount=c=>STEPS.filter((_,s)=>st.d[dk(c,s)]).length;
+
+/* ---------- Rechenmodell (richtige Werte je Fall) ---------- */
+function model(c){
+ const acc={};
+ ACC.forEach(n=>acc[n]={n,t:types[n],ab:c.opening[n]||0,s:0,h:0,sl:[],hl:[],used:n in c.opening});
+ c.tx.forEach((t,i)=>{const d=acc[t[1]],k=acc[t[2]];d.s+=t[3];k.h+=t[3];d.sl.push([i+1,t[3]]);k.hl.push([i+1,t[3]]);d.used=k.used=true});
+ const used=ACC.filter(n=>acc[n].used);
+ used.forEach(n=>{const a=acc[n];a.sumS=(a.t===A?a.ab:0)+a.s;a.sumH=(a.t===P?a.ab:0)+a.h;const d=a.sumS-a.sumH;a.saldo=Math.abs(d);a.side=d>0?'S':d<0?'H':'*'});
+ const grp=t=>used.filter(n=>types[n]===t);
+ const m={acc,used,A:grp(A),P:grp(P),E:grp(E),R:grp(R)};
+ m.bs=sum(Object.keys(c.opening).filter(n=>types[n]===A).map(n=>c.opening[n]));
+ m.totS=sum(used.map(n=>acc[n].sumS));m.totH=sum(used.map(n=>acc[n].sumH));
+ m.salS=sum(used.filter(n=>acc[n].side==='S').map(n=>acc[n].saldo));
+ m.salH=sum(used.filter(n=>acc[n].side==='H').map(n=>acc[n].saldo));
+ m.aufw=sum(m.E.map(n=>acc[n].saldo));m.ertr=sum(m.R.map(n=>acc[n].saldo));m.res=m.ertr-m.aufw;
+ m.end={};[...m.A,...m.P].forEach(n=>m.end[n]=acc[n].saldo+(n==='Eigenkapital'?m.res:0));
+ m.endA=sum(m.A.map(n=>m.end[n]));m.endP=sum(m.P.map(n=>m.end[n]));
+ return m}
+const models=cases.map(model);
+
+/* ---------- Eingabefelder ---------- */
+const solWrap=(inner,sol)=>`<span class="fw"><span class="nf">${inner}<span class="mark" aria-hidden="true"></span></span><span class="solnote"></span></span>`;
+function numF(key,exp,hint,label){F[cur].push({key,exp,kind:'num',hint,sol:money(exp)});return solWrap(`<input class="fld" data-key="${key}" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="${label}">`)}
+function selF(key,exp,opts,hint,label,sol){F[cur].push({key,exp,kind:'sel',hint,sol});return solWrap(`<select class="fld" data-key="${key}" aria-label="${label}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`)}
+function parseNum(v){const s=String(v).replace(/[€\s.]/g,'').replace(',','.');if(s==='')return null;const n=Number(s);return Number.isFinite(n)?n:NaN}
+function isOk(f,val){if(f.kind==='num'){const p=parseNum(val);return f.exp===0?(p===null||p===0):p===f.exp}return val===f.exp}
+const counts=f=>!(f.kind==='num'&&f.exp===0);
+function hintSide(a,side){const list=side==='S'?a.sl:a.hl,ab=(side==='S'&&a.t===A)||(side==='H'&&a.t===P),p=[];if(ab)p.push(`Anfangsbestand (${money(a.ab)})`);if(list.length)p.push(`Geschäftsfall Nr. ${list.map(x=>x[0]).join(', ')}`);return `${side==='S'?'Soll':'Haben'}-Summe von ${a.n}: ${p.length?p.join(' + '):'keine Buchung auf dieser Seite, also 0'}.`}
+
+/* ---------- T-Konten als Rechenhilfe ---------- */
+function tk(m){const col=xs=>xs.map(x=>`<div class="r"><span>${x[0]}</span><span>${fmt(x[1])}</span></div>`).join('');
+ return `<details><summary>Rechenhilfe: T-Konten anzeigen</summary><div class="tks">${m.used.map(n=>{const a=m.acc[n],L=[],H=[];if(a.t===A&&a.ab)L.push(['AB',a.ab]);if(a.t===P&&a.ab)H.push(['AB',a.ab]);a.sl.forEach(x=>L.push([x[0]+')',x[1]]));a.hl.forEach(x=>H.push([x[0]+')',x[1]]));return `<div class="tk"><b>${n}</b><div class="tkh"><span>Soll</span><span>Haben</span></div><div class="tkc"><div>${col(L)}</div><div>${col(H)}</div></div></div>`}).join('')}</div><p class="muted mini">AB = Anfangsbestand, die Zahl mit Klammer ist der Geschäftsfall.</p></details>`}
+
+/* ---------- Schritte ---------- */
+const B={
+open(c,m){
+ const oa=ACC.filter(n=>types[n]===A&&c.opening[n]),op=ACC.filter(n=>types[n]===P&&c.opening[n]);
+ const row=n=>{const isA=types[n]===A;return `<div class="arow"><span>${n}</span><strong>${money(c.opening[n])}</strong>${selF('ab'+ACC.indexOf(n),isA?'S':'H',SIDE,`Steht ${n} in der Bilanz links (Aktiva) oder rechts (Passiva)? Aktiva beginnen im Soll, Passiva im Haben.`,'Anfangsbestand '+n,isA?'Soll':'Haben')}</div>`};
+ return `<div class="balances"><div class="balance"><b>AKTIVA</b>${oa.map(row).join('')}</div><div class="balance"><b>PASSIVA</b>${op.map(row).join('')}</div></div><div class="sumrow"><label>Bilanzsumme (Aktiva = Passiva)</label>${numF('bs',m.bs,'Addiere alle Beträge auf der Aktivseite.','Bilanzsumme')}</div>`},
+book(c){
+ return c.tx.map((t,i)=>`<article class="tx" id="tx${i}"><div class="txhead"><span class="num">${i+1}</span><div><p>${t[0]}</p><strong>${money(t[3])}</strong></div></div><div class="inputs"><label>Sollkonto${selF('t'+i+'s',t[1],ACCOPTS,t[4],`Geschäftsfall ${i+1} Sollkonto`,t[1])}</label><label>Habenkonto${selF('t'+i+'h',t[2],ACCOPTS,t[4],`Geschäftsfall ${i+1} Habenkonto`,t[2])}</label></div><div class="feedback hidden" id="f${i}"></div></article>`).join('')},
+sum(c,m){
+ const rows=m.used.map(n=>{const a=m.acc[n],k=ACC.indexOf(n);return `<tr><td>${n}</td><td class="n">${numF('s'+k,a.sumS,hintSide(a,'S'),'Summe Soll '+n)}</td><td class="n">${numF('h'+k,a.sumH,hintSide(a,'H'),'Summe Haben '+n)}</td></tr>`}).join('');
+ return `${tk(m)}<div class="tablewrap"><table><thead><tr><th>Konto</th><th class="n">Summe Soll</th><th class="n">Summe Haben</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th>Gesamtsumme</th><th class="n">${numF('ts',m.totS,'Addiere alle Beträge der Spalte Soll. Beide Gesamtsummen sind gleich hoch.','Gesamtsumme Soll')}</th><th class="n">${numF('th',m.totH,'Addiere alle Beträge der Spalte Haben. Beide Gesamtsummen sind gleich hoch.','Gesamtsumme Haben')}</th></tr></tfoot></table></div>`},
+bal(c,m){
+ const rows=m.used.map(n=>{const a=m.acc[n],k=ACC.indexOf(n),h=`Summe Soll ${money(a.sumS)}, Summe Haben ${money(a.sumH)}. Der Unterschied steht auf der größeren Seite.`;return `<tr><td>${n}</td><td class="n">${numF('ss'+k,a.side==='S'?a.saldo:0,h,'Soll-Saldo '+n)}</td><td class="n">${numF('sh'+k,a.side==='H'?a.saldo:0,h,'Haben-Saldo '+n)}</td></tr>`}).join('');
+ return `${tk(m)}<div class="tablewrap"><table><thead><tr><th>Konto</th><th class="n">Soll-Saldo</th><th class="n">Haben-Saldo</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th>Summe der Salden</th><th class="n">${numF('tss',m.salS,'Addiere alle Soll-Salden. Beide Summen sind gleich hoch.','Summe Soll-Salden')}</th><th class="n">${numF('tsh',m.salH,'Addiere alle Haben-Salden. Beide Summen sind gleich hoch.','Summe Haben-Salden')}</th></tr></tfoot></table></div>`},
+guv(c,m){
+ return `<div class="balances"><div class="balance"><b>Aufwendungen (Soll)</b>${m.E.map(n=>line(n,m.acc[n].saldo)).join('')}</div><div class="balance"><b>Erträge (Haben)</b>${m.R.map(n=>line(n,m.acc[n].saldo)).join('')}</div></div>
+ <div class="sumrow"><label>Summe Aufwendungen</label>${numF('e',m.aufw,'Addiere: '+m.E.join(', ')+'.','Summe Aufwendungen')}</div>
+ <div class="sumrow"><label>Summe Erträge</label>${numF('r',m.ertr,'Addiere: '+m.R.join(', ')+'.','Summe Erträge')}</div>
+ <div class="sumrow"><label>Ergebnis</label><span>${selF('res',m.res>=0?'G':'V',RES,'Sind die Erträge höher als die Aufwendungen, entsteht ein Gewinn, sonst ein Verlust.','Gewinn oder Verlust',m.res>=0?'Gewinn':'Verlust')} ${numF('amt',Math.abs(m.res),'Betrag = Unterschied zwischen Erträgen und Aufwendungen.','Betrag des Ergebnisses')}</span></div>`},
+end(c,m){
+ const row=n=>{const a=m.acc[n];let h=`Endbestand = ${a.t===A?'Soll':'Haben'}-Saldo aus der Saldenbilanz.`;if(n==='Eigenkapital')h=`Anfangs-Eigenkapital ${m.res>=0?'plus Gewinn':'minus Verlust'} aus der GuV.`;return `<div class="line"><span>${n}</span>${numF('e'+ACC.indexOf(n),m.end[n],h,'Endbestand '+n)}</div>`};
+ return `<div class="balances"><div class="balance"><b>AKTIVA</b>${m.A.map(row).join('')}<div class="line"><strong>Summe Aktiva</strong>${numF('ea',m.endA,'Addiere alle Aktivkonten.','Summe Aktiva')}</div></div><div class="balance"><b>PASSIVA</b>${m.P.map(row).join('')}<div class="line"><strong>Summe Passiva</strong>${numF('ep',m.endP,'Addiere alle Passivkonten inklusive Eigenkapital.','Summe Passiva')}</div></div></div>`}};
+
+/* ---------- Auswertungen ---------- */
+function guvHtml(m){
+ const gain=m.res>0,loss=m.res<0,tot=Math.max(m.aufw,m.ertr);
+ const L=m.E.map(n=>line(n,m.acc[n].saldo)).join('')+(gain?line('Gewinn (an Eigenkapital)',m.res):'')+lineB('Summe',tot);
+ const Rr=m.R.map(n=>line(n,m.acc[n].saldo)).join('')+(loss?line('Verlust (an Eigenkapital)',-m.res):'')+lineB('Summe',tot);
+ return `<div class="section"><h3>GuV-Konto im Überblick</h3><div class="balances"><div class="balance"><b>Soll · Aufwendungen</b>${L}</div><div class="balance"><b>Haben · Erträge</b>${Rr}</div></div><div class="sidebox"><strong class="${m.res>=0?'good':'badtext'}">${m.res>=0?'Gewinn':'Verlust'}: ${money(Math.abs(m.res))}</strong><p>Erträge ${money(m.ertr)} − Aufwendungen ${money(m.aufw)} = ${money(m.res)}. Das Eigenkapital verändert sich um diesen Betrag.</p></div></div>`}
+function endHtml(m){
+ const bal=m.endA===m.endP;
+ return `<div class="section"><h3>Schlussbilanz im Überblick</h3><div class="balances"><div class="balance"><b>AKTIVA</b>${m.A.map(n=>line(n,m.end[n])).join('')}${lineB('Summe Aktiva',m.endA)}</div><div class="balance"><b>PASSIVA</b>${m.P.map(n=>line(n,m.end[n])).join('')}${lineB('Summe Passiva',m.endP)}</div></div><div class="sidebox"><strong class="${bal?'good':'badtext'}">${bal?'Die Bilanz ist ausgeglichen.':'Achtung: Bilanz nicht ausgeglichen.'}</strong><p>Eigenkapital neu = ${money(m.acc['Eigenkapital'].ab)} ${m.res>=0?'+ Gewinn':'− Verlust'} ${money(Math.abs(m.res))} = ${money(m.end['Eigenkapital'])}.</p></div></div>`}
+const stepSum=(s,m)=>[`Bilanzsumme ${money(m.bs)}`,`${cases[ci].tx.length} Buchungssätze`,`Summe ${money(m.totS)}`,`Summe Salden ${money(m.salS)}`,`${m.res>=0?'Gewinn':'Verlust'} ${money(Math.abs(m.res))}`,`Bilanzsumme ${money(m.endA)}`][s];
+const sec=s=>$('acc'+s),fld=(s,k)=>sec(s).querySelector(`[data-key="${k}"]`);
+function showExtra(s){const m=models[ci],id=STEPS[s].id;sec(s).querySelector('.extra').innerHTML=id==='guv'?guvHtml(m):id==='end'?endHtml(m):''}
+
+/* ---------- Darstellung ---------- */
+function renderTabs(){$('tabs').innerHTML=cases.map((x,i)=>{const n=doneCount(i);return `<button type="button" data-i="${i}" class="${i===ci?'active':''}" aria-pressed="${i===ci}">${i+1}. ${x.title}<span class="cnt">${n===N?'✓':n+'/'+N}</span></button>`}).join('')}
+function renderHead(s){const d=!!st.d[dk(ci,s)],o=openSet.has(s),h=sec(s);
+ h.classList.toggle('open',o);h.classList.toggle('done',d);h.querySelector('.acch').setAttribute('aria-expanded',o);h.querySelector('.accb').hidden=!o;
+ h.querySelector('.sn').textContent=d?'✓':s+1;h.querySelector('.accs').textContent=d?stepSum(s,models[ci]):''}
+function render(){
+ const c=cases[ci],m=models[ci];renderTabs();
+ $('level').textContent=c.level;$('title').textContent=c.title;$('intro').textContent=c.intro;
+ const f0=STEPS.findIndex((_,s)=>!st.d[dk(ci,s)]);openSet=new Set([f0<0?0:f0]);
+ F=[];
+ $('acc').innerHTML=STEPS.map((S,s)=>{cur=s;F[s]=[];const body=B[S.id](c,m);
+  return `<section class="acc" id="acc${s}" data-s="${s}"><h3><button type="button" class="acch" aria-controls="accb${s}"><span class="sn"></span><span class="acct">Schritt ${s+1} · ${S.title}</span><span class="accs"></span><span class="chev" aria-hidden="true">▾</span></button></h3><div class="accb" id="accb${s}" hidden><p class="note">${S.note}</p><div class="body">${body}</div><div class="actions"><button type="button" class="btn primary" data-act="check">✓ Eingaben prüfen</button><button type="button" class="btn secondary" data-act="hint">💡 Hinweis zum nächsten Fehler</button><button type="button" class="btn" data-act="solution">Lösung anzeigen</button><button type="button" class="btn" data-act="reset">Schritt zurücksetzen</button></div><div class="summary" role="status" aria-live="polite"></div><div class="extra"></div></div></section>`}).join('');
+ STEPS.forEach((_,s)=>{const saved=(st.a[ci]||{})[s]||{};sec(s).querySelectorAll('.fld').forEach(el=>{el.value=saved[el.dataset.key]||''});renderHead(s);if(st.d[dk(ci,s)])showExtra(s)});
+ updateProgress()}
+function updateProgress(){
+ const total=cases.length*N;let done=0;cases.forEach((_,i)=>done+=doneCount(i));
+ $('score').textContent=`${done} / ${total}`;$('bar').style.width=(100*done/total)+'%';
+ $('progressText').textContent=`${Math.round(100*done/total)} % aller Schritte gelöst. Dieses Beispiel: ${doneCount(ci)} von ${N} Schritten.`}
+function setMark(el,state){const mk=el.parentElement.querySelector('.mark');el.classList.remove('ok','bad');mk.className='mark';mk.textContent='';if(state){el.classList.add(state);mk.classList.add(state);mk.textContent=state==='ok'?'✓':'✗'}}
+const sumEl=s=>sec(s).querySelector('.summary');
+
+function check(s){
+ let ok=0,tot=0,all=true;
+ F[s].forEach(f=>{const el=fld(s,f.key),good=isOk(f,el.value);
+  if(counts(f)){tot++;if(good)ok++}
+  if(!good)all=false;
+  setMark(el,good?(counts(f)?'ok':''):'bad')});
+ if(STEPS[s].id==='book'){cases[ci].tx.forEach((t,i)=>{const g=['s','h'].every(x=>{const k='t'+i+x;return isOk(F[s].find(f=>f.key===k),fld(s,k).value)}),f=$('f'+i);f.className='feedback '+(g?'ok':'bad');f.textContent=g?`✓ Richtig: ${t[1]} an ${t[2]}`:'Noch nicht richtig. Überlege, welches Konto zu- bzw. abnimmt und auf welcher Seite das gebucht wird.'})}
+ let html=`<div class="feedback ${all?'ok':'bad'}"><strong>${ok} von ${tot} Eingaben richtig.</strong> ${all?'Super, dieser Schritt ist geschafft!':'Du kannst weiterüben oder einen Hinweis anfordern.'}</div>`;
+ if(all){st.d[dk(ci,s)]=1;persist();
+  const last=s===N-1,lastCase=ci===cases.length-1;
+  if(!last)html+=`<div class="actions"><button type="button" class="btn primary" data-act="next">Weiter: ${STEPS[s+1].short}</button></div>`;
+  else if(!lastCase)html+=`<div class="actions"><button type="button" class="btn primary" data-act="next">Nächstes Beispiel: ${cases[ci+1].title}</button></div>`;
+  else html+=`<div class="feedback ok">Alle Beispiele abgeschlossen. Stark!</div>`;
+  showExtra(s);renderHead(s);renderTabs();updateProgress()}
+ sumEl(s).innerHTML=html}
+
+function hint(s){
+ const f=F[s].find(f=>{const el=fld(s,f.key);return !isOk(f,el.value)||(counts(f)&&el.value.trim()==='')});
+ if(!f){sumEl(s).innerHTML='<div class="feedback ok">Alle Eingaben stimmen bereits!</div>';return}
+ const el=fld(s,f.key);
+ sumEl(s).innerHTML=`<div class="feedback">💡 ${f.hint}</div>`;
+ el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true})}
+
+function solution(s){
+ F[s].forEach(f=>{const el=fld(s,f.key),n=el.closest('.fw').querySelector('.solnote');
+  n.textContent=(!isOk(f,el.value)||el.value.trim()==='')&&counts(f)?'Lösung: '+f.sol:''});
+ sumEl(s).innerHTML='<div class="feedback">Lösungen eingeblendet. Trage die Werte selbst ein und prüfe, um den Schritt abzuschließen.</div>';
+ showExtra(s)}
+
+function reset(s){if(st.a[ci])delete st.a[ci][s];delete st.d[dk(ci,s)];persist();const keep=new Set(openSet);render();openSet=keep;STEPS.forEach((_,k)=>renderHead(k))}
+function next(s){
+ if(s<N-1){openSet.add(s+1);renderHead(s+1);sec(s+1).scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(ci<cases.length-1){ci++;render();window.scrollTo({top:0,behavior:'smooth'})}}
+
+/* ---------- Ereignisse ---------- */
+function onInput(e){const el=e.target;if(!el.classList.contains('fld'))return;const s=Number(el.closest('.acc').dataset.s);
+ (st.a[ci]=st.a[ci]||{});(st.a[ci][s]=st.a[ci][s]||{})[el.dataset.key]=el.value;persist();
+ setMark(el,'');const n=el.closest('.fw').querySelector('.solnote');if(n)n.textContent=''}
+$('acc').addEventListener('input',onInput);$('acc').addEventListener('change',onInput);
+$('acc').addEventListener('click',e=>{const sc=e.target.closest('.acc');if(!sc)return;const s=Number(sc.dataset.s);
+ if(e.target.closest('.acch')){openSet.has(s)?openSet.delete(s):openSet.add(s);renderHead(s);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='check')check(s);else if(a==='hint')hint(s);else if(a==='solution')solution(s);else if(a==='reset')reset(s);else if(a==='next')next(s)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=Number(b.dataset.i);render()});
+$('openAll').addEventListener('click',()=>{STEPS.forEach((_,s)=>openSet.add(s));STEPS.forEach((_,s)=>renderHead(s))});
+$('closeAll').addEventListener('click',()=>{openSet.clear();STEPS.forEach((_,s)=>renderHead(s))});
+render();
+})();
+</script></body></html>
